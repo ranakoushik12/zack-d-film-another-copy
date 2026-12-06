@@ -1,0 +1,13 @@
+{
+  "character_id": "pip_bot",
+  "display_name": "Pip-Bot",
+  "role": "Floating Holographic Demonstrator Drone",
+  "dimensions": {
+    "diameter_m": 0.22
+  },
+  "materials": {
+    "shell_hex": "#E7ECEF",
+    "lens_glow_hex": "#33C3DF",
+    "trim_hex": "#34414E"
+  }
+}

@@ -1,0 +1,54 @@
+# 3D_STORY_STUDIO Global Configuration
+studio:
+  name: "Lumen Lab 3D"
+  tagline: "Curiosity-driven 3D visual explanations"
+  default_character: "kip_lumen"
+  aspect_ratio: "9:16"
+  width: 1080
+  height: 1920
+  fps: 30
+
+ideas:
+  default_count: 20
+  scoring_weights:
+    curiosity: 0.25
+    emotional_engagement: 0.15
+    visual_potential: 0.20
+    simplicity: 0.15
+    retention_potential: 0.15
+    topic_originality: 0.10
+
+script:
+  min_duration_sec: 30
+  max_duration_sec: 60
+  default_duration_sec: 45
+  target_words_per_second: 2.5
+  max_hook_duration_sec: 2.5
+  max_scene_duration_sec: 6.0
+
+audio:
+  tts_provider: "local_synth"
+  edge_tts_voice: "en-US-AndrewNeural"
+  sample_rate: 44100
+  target_lufs: -14.0
+  music_volume_db: -20.0
+  sfx_volume_db: -6.0
+
+export:
+  format: "mp4"
+  video_codec: "libx264"
+  audio_codec: "aac"
+  audio_bitrate: "192k"
+  pixel_format: "yuv420p"
+  crf: 20
+  burn_subtitles: true
+
+adapters:
+  llm_provider: "none"
+  external_gpu_provider: "none"
+  ai_3d_provider: "none"
+
+safety:
+  require_approval_for_paid_apis: true
+  require_approval_for_production_render: true
+  allow_unverified_facts: false

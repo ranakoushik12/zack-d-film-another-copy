@@ -1,0 +1,19 @@
+{
+  "template_version": "1.0",
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "render_engine": "BLENDER_EEVEE_NEXT",
+  "required_fields": [
+    "scene_number",
+    "duration",
+    "frame_start",
+    "frame_end",
+    "environment",
+    "character_id",
+    "character_preset",
+    "camera_preset",
+    "lighting_preset",
+    "props",
+    "keyframes"
+  ]
+}

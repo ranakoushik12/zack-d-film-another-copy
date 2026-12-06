@@ -1,0 +1,10 @@
+{
+  "materials": {
+    "studio_floor": {"color_hex": "#1B2230", "roughness": 0.42, "metallic": 0.1},
+    "pedestal_slate": {"color_hex": "#2B3648", "roughness": 0.35, "metallic": 0.2},
+    "glow_cyan": {"color_hex": "#33C3DF", "emission_strength": 4.0},
+    "glow_amber": {"color_hex": "#F59E0B", "emission_strength": 3.5},
+    "crystal_glass": {"color_hex": "#D8F0FF", "roughness": 0.08, "transmission": 0.85},
+    "brushed_metal": {"color_hex": "#AEB8C4", "roughness": 0.28, "metallic": 0.9}
+  }
+}

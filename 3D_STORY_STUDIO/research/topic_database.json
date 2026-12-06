@@ -1,0 +1,693 @@
+{
+  "categories": [
+    "Human body and biology",
+    "Science experiments",
+    "Space and astronomy",
+    "Strange historical events",
+    "Psychology",
+    "Animals",
+    "Everyday objects",
+    "Technology",
+    "Dangerous misconceptions",
+    "Unusual hypothetical situations",
+    "Geography",
+    "Engineering",
+    "Mystery and unexplained phenomena"
+  ],
+  "topics": [
+    {
+      "id": "bio_sleep_memory",
+      "category": "Human body and biology",
+      "content_type": "factual_educational",
+      "title": "Why Does Your Brain Erase What Happened Right Before Sleep?",
+      "curiosity_question": "Why do you almost never remember the exact moment you fall asleep?",
+      "first_second_hook": "Why does your brain delete the last minutes before you fall asleep?",
+      "why_watch": "Every viewer experiences this nightly mystery yet rarely learns the neural mechanism behind sleep-onset amnesia.",
+      "visual_storytelling_opportunity": "3D cross-section of a glowing brain where incoming short-term memory sparks fade at a closing thalamic gate.",
+      "potential_audience": "Curious general audience, students, sleep science fans",
+      "suggested_duration_sec": 42,
+      "research_sources": [
+        "NIH / National Library of Medicine: Sleep-onset memory consolidation & hippocampal-neocortical transfer",
+        "American Psychological Association: Mesograde amnesia during sleep onset"
+      ],
+      "originality_assessment": "High visual originality using a 3D neural gate metaphor rather than talking-head slides.",
+      "metrics": {"curiosity": 9.4, "emotional_engagement": 8.6, "visual_potential": 9.2, "simplicity": 8.7, "retention_potential": 9.1, "topic_originality": 8.5},
+      "facts": {
+        "context": "Right as you drift off, your thalamus acts like a bouncer, blocking new sensory signals from reaching the cortex.",
+        "escalation_1": "At the same time, your hippocampus stops encoding fresh short-term memories into long-term storage.",
+        "escalation_2": "Neuroscientists call this sleep-onset amnesia: memories from the final three to five minutes simply never finish saving.",
+        "payoff": "That is why you can read a page twice, close your eyes for a second, and wake up hours later with zero memory of drifting off."
+      },
+      "environment": "anatomy_stage",
+      "props": ["glowing_brain_model", "neural_spark_orb", "alarm_clock"]
+    },
+    {
+      "id": "bio_never_sleep",
+      "category": "Human body and biology",
+      "content_type": "factual_educational",
+      "title": "What Happens If You Never Sleep?",
+      "curiosity_question": "What actually shuts down in your body when you stay awake for days?",
+      "first_second_hook": "What would happen to your brain if you simply stopped sleeping?",
+      "why_watch": "Combines high-stakes bodily curiosity with dramatic hour-by-hour biological progression.",
+      "visual_storytelling_opportunity": "Time-lapse 3D character posture slump paired with glowing metabolic waste building up around neurons.",
+      "potential_audience": "General Shorts audience, health & biology viewers",
+      "suggested_duration_sec": 48,
+      "research_sources": [
+        "NIH / NINDS: Brain Basics - Understanding Sleep & Glymphatic Clearance",
+        "CDC: Sleep Deprivation & Microsleeps Clinical Overview"
+      ],
+      "originality_assessment": "Strong 3D glymphatic fluid flush visualization differentiates from generic text lists.",
+      "metrics": {"curiosity": 9.5, "emotional_engagement": 9.0, "visual_potential": 9.0, "simplicity": 8.8, "retention_potential": 9.3, "topic_originality": 7.6},
+      "facts": {
+        "context": "After just twenty-four hours awake, your reaction speed drops to the level of legal alcohol intoxication.",
+        "escalation_1": "By forty-eight hours, your brain forces microsleeps—shutting down for two-second bursts even while your eyes stay open.",
+        "escalation_2": "Normally during deep sleep, cerebrospinal fluid washes toxic metabolic waste like beta-amyloid out of brain tissue.",
+        "payoff": "Without sleep, that cleanup crew never arrives, causing hallucinations, immune collapse, and total cognitive failure."
+      },
+      "environment": "anatomy_stage",
+      "props": ["glowing_brain_model", "digital_timer", "fluid_channel"]
+    },
+    {
+      "id": "exp_gallium_spoon",
+      "category": "Science experiments",
+      "content_type": "factual_educational",
+      "title": "The Solid Metal Spoon That Melts in Warm Tea",
+      "curiosity_question": "How can a hard metal spoon vanish into liquid inside an ordinary cup of tea?",
+      "first_second_hook": "This solid metal spoon looks completely normal until it touches warm water.",
+      "why_watch": "Immediate visual contradiction between rigid metal and melting wax triggers strong curiosity.",
+      "visual_storytelling_opportunity": "Close-up 3D metallic shader morphing from rigid specular crystal lattice into liquid droplets.",
+      "potential_audience": "Science experiment fans, students, makers",
+      "suggested_duration_sec": 36,
+      "research_sources": [
+        "NIST Chemistry WebBook: Gallium thermophysical properties (melting point 29.76 C)",
+        "Royal Society of Chemistry: Gallium Element Profile"
+      ],
+      "originality_assessment": "Uses atomic lattice 3D zoom to explain why gallium melts at 29.76 degrees Celsius.",
+      "metrics": {"curiosity": 8.9, "emotional_engagement": 8.2, "visual_potential": 9.5, "simplicity": 9.2, "retention_potential": 8.8, "topic_originality": 8.0},
+      "facts": {
+        "context": "This is gallium, a real silver metal that stays completely solid on a cool kitchen counter.",
+        "escalation_1": "Unlike steel, which melts above thirteen hundred degrees, gallium bonds break at just twenty-nine point eight degrees Celsius.",
+        "escalation_2": "Your warm palm or a cup of warm tea easily crosses that threshold in seconds.",
+        "payoff": "So the crystal structure collapses on contact, turning a rigid metal spoon into a shimmering puddle at the bottom of the mug."
+      },
+      "environment": "science_lab",
+      "props": ["glass_beaker", "metallic_spoon", "thermometer_gauge"]
+    },
+    {
+      "id": "exp_vacuum_boiling",
+      "category": "Science experiments",
+      "content_type": "factual_educational",
+      "title": "Why Water Boils and Freezes at the Exact Same Time",
+      "curiosity_question": "Can a cup of water literally boil and turn into ice simultaneously?",
+      "first_second_hook": "Watch what happens when you put room-temperature water inside a vacuum jar.",
+      "why_watch": "Seeing boiling bubbles form ice crystals defies everyday kitchen intuition.",
+      "visual_storytelling_opportunity": "3D glass bell jar with rising pressure gauge, bubbling spheres freezing into crystalline shards.",
+      "potential_audience": "Physics & chemistry enthusiasts, high school students",
+      "suggested_duration_sec": 44,
+      "research_sources": [
+        "NIST: Water Phase Diagram & Triple Point (0.01 C, 611.657 Pa)",
+        "NASA Physics Demonstrations: Boiling in Low Pressure"
+      ],
+      "originality_assessment": "Combines clear pressure-dial visual cues with phase-diagram cutaway.",
+      "metrics": {"curiosity": 9.2, "emotional_engagement": 8.3, "visual_potential": 9.4, "simplicity": 8.2, "retention_potential": 8.9, "topic_originality": 8.4},
+      "facts": {
+        "context": "As the vacuum pump pulls air out of the jar, atmospheric pressure pushing down on the water disappears.",
+        "escalation_1": "Without air pressure holding molecules back, the water starts furiously boiling even though it feels cool.",
+        "escalation_2": "Each escaping vapor bubble steals heat energy from the water left behind, dropping its temperature rapidly.",
+        "payoff": "At water's triple point—near zero degrees Celsius and ultra-low pressure—it boils and freezes solid at the exact same instant."
+      },
+      "environment": "science_lab",
+      "props": ["vacuum_bell_jar", "pressure_gauge", "water_beaker"]
+    },
+    {
+      "id": "space_suitless",
+      "category": "Space and astronomy",
+      "content_type": "factual_educational",
+      "title": "What Actually Happens to Your Body in Space Without a Suit?",
+      "curiosity_question": "Do you instantly explode or freeze solid in the vacuum of space?",
+      "first_second_hook": "Forget movie myths: here is what space actually does to you in fifteen seconds.",
+      "why_watch": "Debunks dramatic sci-fi tropes with real aerospace physiology.",
+      "visual_storytelling_opportunity": "3D character floating in starfield with translucent pressure rings and oxygen depletion meter.",
+      "potential_audience": "Space fans, sci-fi viewers, science learners",
+      "suggested_duration_sec": 45,
+      "research_sources": [
+        "NASA Human Research Program: Rapid Decompression & Ebullism Data",
+        "Smithsonian National Air and Space Museum: Vacuum Chamber Incidents"
+      ],
+      "originality_assessment": "Contrasts Hollywood myths vs actual NASA vacuum chamber findings cleanly in 3D.",
+      "metrics": {"curiosity": 9.5, "emotional_engagement": 8.9, "visual_potential": 9.6, "simplicity": 8.5, "retention_potential": 9.2, "topic_originality": 8.1},
+      "facts": {
+        "context": "First, you do not explode—human skin is elastic enough to hold your internal organs together.",
+        "escalation_1": "Instead, zero air pressure makes moisture on your tongue boil at body temperature while nitrogen bubbles swell tissue to twice its size.",
+        "escalation_2": "You also do not freeze right away because vacuum acts like a thermos, slowing heat loss to radiation.",
+        "payoff": "The real danger is oxygen starvation: deoxygenated blood reaches your brain, and you lose consciousness in about fifteen seconds."
+      },
+      "environment": "space_void",
+      "props": ["oxygen_meter", "space_helmet", "planet_horizon"]
+    },
+    {
+      "id": "space_diamond_rain",
+      "category": "Space and astronomy",
+      "content_type": "factual_educational",
+      "title": "Why It Literally Rains Diamonds Inside Uranus and Neptune",
+      "curiosity_question": "How do icy giant planets crush ordinary gas into falling solid diamonds?",
+      "first_second_hook": "Deep inside Neptune, clouds drop storms made of actual solid diamonds.",
+      "why_watch": "Bizarre cosmic weather backed by real high-pressure laser physics.",
+      "visual_storytelling_opportunity": "Cutaway 3D ice giant planet showing methane molecules snapping into sparkling octahedral diamonds.",
+      "potential_audience": "Astronomy fans, curious general viewers",
+      "suggested_duration_sec": 40,
+      "research_sources": [
+        "NASA Solar System Exploration: Ice Giants Interior Chemistry",
+        "SLAC National Accelerator Laboratory / Nature Astronomy: Diamond Formation Shock Experiments"
+      ],
+      "originality_assessment": "3D molecular transformation inside a planetary cross-section keeps visual momentum high.",
+      "metrics": {"curiosity": 9.1, "emotional_engagement": 8.5, "visual_potential": 9.7, "simplicity": 8.6, "retention_potential": 8.8, "topic_originality": 8.3},
+      "facts": {
+        "context": "Thousands of kilometers beneath Neptune's blue clouds, methane gas gets squeezed by millions of atmospheres of pressure.",
+        "escalation_1": "At extreme heat and pressure, hydrogen atoms rip away from carbon atoms inside the methane.",
+        "escalation_2": "Those free carbon atoms lock together into dense crystal lattices, replicating lab laser-shock experiments.",
+        "payoff": "Heavy diamond hailstones then sink toward the planetary core like a sparkling storm no human could survive."
+      },
+      "environment": "space_void",
+      "props": ["cutaway_planet", "diamond_crystal", "molecule_cluster"]
+    },
+    {
+      "id": "hist_molasses_flood",
+      "category": "Strange historical events",
+      "content_type": "factual_educational",
+      "title": "The Day a 25-Foot Wall of Molasses Swept Through Boston",
+      "curiosity_question": "How did sweet syrup turn into a deadly wave faster than a city train?",
+      "first_second_hook": "In 1919, a fifty-foot steel tank burst and unleashed a giant wave of molasses.",
+      "why_watch": "Almost unbelievable real historical disaster with surprising fluid physics.",
+      "visual_storytelling_opportunity": "3D miniature city block with steel tank fracture and thick viscous wave physics.",
+      "potential_audience": "History buffs, disaster engineering viewers",
+      "suggested_duration_sec": 46,
+      "research_sources": [
+        "Smithsonian Magazine: The Great Molasses Flood of 1919",
+        "Harvard Engineering / New York Times Historical Archive: Non-Newtonian Cold Molasses Flow"
+      ],
+      "originality_assessment": "Pairs historical event with 3D fluid viscosity explanation rarely animated in Shorts.",
+      "metrics": {"curiosity": 9.3, "emotional_engagement": 8.8, "visual_potential": 9.3, "simplicity": 8.9, "retention_potential": 9.0, "topic_originality": 8.9},
+      "facts": {
+        "context": "On a mild January afternoon in Boston, two point three million gallons of molasses sat inside a poorly built steel tank.",
+        "escalation_1": "Warm fermentation built gas pressure inside the tank until rivets popped out like gunfire and the walls ripped open.",
+        "escalation_2": "A twenty-five-foot wave rushed down the street at thirty-five miles per hour, crushing buildings off their foundations.",
+        "payoff": "Worst of all, cold winter air thickened the syrup like quicksand, making rescue nearly impossible and prompting strict engineering laws."
+      },
+      "environment": "city_street",
+      "props": ["steel_storage_tank", "pressure_gauge", "miniature_building"]
+    },
+    {
+      "id": "hist_london_beer_flood",
+      "category": "Strange historical events",
+      "content_type": "factual_educational",
+      "title": "Why an Entire London Neighborhood Flooded With 300,000 Gallons of Beer",
+      "curiosity_question": "How did one broken iron hoop trigger a tsunami inside a 19th-century brewery?",
+      "first_second_hook": "This tiny rusted iron ring caused one of the strangest floods in London history.",
+      "why_watch": "Tiny mechanical failure leading to massive domino collapse hooks engineering & history fans.",
+      "visual_storytelling_opportunity": "3D wooden vat cutaway showing hoop snap and chain-reaction barrel rupture.",
+      "potential_audience": "History & mechanical curiosity viewers",
+      "suggested_duration_sec": 42,
+      "research_sources": [
+        "Historic UK & British Newspaper Archive: 1814 St Giles Beer Flood",
+        "The History Press: Meux & Co Brewery Structural Failure"
+      ],
+      "originality_assessment": "Focuses on the hoop-tension physics behind the domino collapse.",
+      "metrics": {"curiosity": 8.8, "emotional_engagement": 8.1, "visual_potential": 8.9, "simplicity": 9.0, "retention_potential": 8.6, "topic_originality": 8.7},
+      "facts": {
+        "context": "In eighteen fourteen, a London brewery held fermenting porter inside wooden vats over twenty feet tall.",
+        "escalation_1": "One afternoon, a single massive iron hoop snapped from hidden corrosion, releasing an unstoppable surge.",
+        "escalation_2": "The blast smashed neighboring vats like dominoes and blew out the brewery's back brick wall.",
+        "payoff": "Within seconds, over three hundred thousand gallons of beer flooded surrounding basements, ending giant wooden vat storage forever."
+      },
+      "environment": "workshop",
+      "props": ["wooden_vat", "metal_hoop", "brick_wall"]
+    },
+    {
+      "id": "psych_doorway_effect",
+      "category": "Psychology",
+      "content_type": "factual_educational",
+      "title": "Why You Instantly Forget Why You Walked Into a Room",
+      "curiosity_question": "Why does crossing a single doorway wipe your short-term goal?",
+      "first_second_hook": "Why do you forget what you wanted the exact second you step through a doorway?",
+      "why_watch": "Universally relatable brain glitch explained visually in seconds.",
+      "visual_storytelling_opportunity": "3D character walking through an illuminated portal frame as floating thought bubbles archive themselves.",
+      "potential_audience": "Everyday psychology viewers, students, families",
+      "suggested_duration_sec": 38,
+      "research_sources": [
+        "American Psychological Association / Quarterly Journal of Experimental Psychology: Event Horizon Model (Radvansky et al.)",
+        "University of Notre Dame Cognitive Lab: Spatial Boundary Memory Updating"
+      ],
+      "originality_assessment": "Translates the Event Horizon Model into a clean 3D filing-cabinet doorway metaphor.",
+      "metrics": {"curiosity": 9.4, "emotional_engagement": 9.1, "visual_potential": 8.8, "simplicity": 9.3, "retention_potential": 9.2, "topic_originality": 8.2},
+      "facts": {
+        "context": "Psychologists call this the doorway effect, and it happens because your brain organizes memories by location.",
+        "escalation_1": "Whenever you cross a threshold, your brain treats the doorway as an event boundary—closing one mental chapter to open the next.",
+        "escalation_2": "Thoughts tied to the previous room get filed away so your attention stays fresh for the new space.",
+        "payoff": "Stepping back into the original room often brings the thought right back because the spatial cue matches the memory."
+      },
+      "environment": "city_street",
+      "props": ["doorway_frame", "thought_orb", "file_folder"]
+    },
+    {
+      "id": "psych_tetris_effect",
+      "category": "Psychology",
+      "content_type": "factual_educational",
+      "title": "Why Playing One Game Makes You See Falling Blocks When You Close Your Eyes",
+      "curiosity_question": "How can a puzzle game literally rewire your visual imagination overnight?",
+      "first_second_hook": "Play one puzzle game for hours and your brain starts hallucinating shapes in your sleep.",
+      "why_watch": "Explains vivid hypnagogic imagery people experience after repetitive tasks.",
+      "visual_storytelling_opportunity": "3D glowing geometric blocks cascading across a dark visual-cortex screen.",
+      "potential_audience": "Gamers, psychology viewers, creatives",
+      "suggested_duration_sec": 40,
+      "research_sources": [
+        "Harvard Medical School / Science (Stickgold et al.): Tetris Hypnagogic Imagery Study",
+        "American Psychological Association: Procedural Memory & Visual Cortex Plasticity"
+      ],
+      "originality_assessment": "Connects gaming experience to real Harvard neuro-imaging sleep research.",
+      "metrics": {"curiosity": 8.9, "emotional_engagement": 8.5, "visual_potential": 9.1, "simplicity": 8.9, "retention_potential": 8.7, "topic_originality": 8.6},
+      "facts": {
+        "context": "Researchers call this the Tetris effect: repetitive visual tasks temporarily hijack your pattern-recognition circuits.",
+        "escalation_1": "Even amnesic patients who forgot playing the game still reported seeing falling blocks as they drifted off.",
+        "escalation_2": "That proved the imagery comes from automatic visual-cortex replay during memory consolidation, not conscious recall.",
+        "payoff": "Your brain keeps practicing spatial patterns offline—meaning you literally dream about the skills you repeat most."
+      },
+      "environment": "anatomy_stage",
+      "props": ["geometric_blocks", "glowing_brain_model", "arcade_screen"]
+    },
+    {
+      "id": "anim_pistol_shrimp",
+      "category": "Animals",
+      "content_type": "factual_educational",
+      "title": "The Tiny Shrimp That Fires Bubbles Hotter Than the Sun's Surface",
+      "curiosity_question": "How does a two-inch sea creature create a sonic shockwave and flash of light underwater?",
+      "first_second_hook": "This tiny shrimp snaps its claw so fast it creates a flash of light underwater.",
+      "why_watch": "Extreme physics packed inside an unexpected miniature animal.",
+      "visual_storytelling_opportunity": "3D underwater macro shot of snapping claw spawning a glowing cavitation bubble implosion.",
+      "potential_audience": "Nature, oceanography, and physics viewers",
+      "suggested_duration_sec": 42,
+      "research_sources": [
+        "NOAA Ocean Exploration: Snapping Shrimp Cavitation Acoustics",
+        "Nature / Science: Sonoluminescence from Snapping Shrimp Claws (Versluis et al.)"
+      ],
+      "originality_assessment": "High-speed 3D slow-motion cavitation collapse makes the invisible physics crystal clear.",
+      "metrics": {"curiosity": 9.3, "emotional_engagement": 8.7, "visual_potential": 9.6, "simplicity": 8.8, "retention_potential": 9.1, "topic_originality": 8.4},
+      "facts": {
+        "context": "When the snapping shrimp closes its oversized claw, a jet of water shoots out at roughly sixty miles per hour.",
+        "escalation_1": "That jet drops local water pressure so drastically that the water boils into a hollow vapor bubble.",
+        "escalation_2": "A fraction of a millisecond later, surrounding ocean pressure crushes the bubble inward violently.",
+        "payoff": "The collapse creates a stunning shockwave, brief temperatures near thousands of degrees, and a microscopic flash of light called sonoluminescence."
+      },
+      "environment": "deep_ocean",
+      "props": ["cavitation_bubble", "claw_model", "shockwave_ring"]
+    },
+    {
+      "id": "anim_woodpecker_skull",
+      "category": "Animals",
+      "content_type": "factual_educational",
+      "title": "How a Woodpecker Hammers Trees 20 Times a Second Without Brain Damage",
+      "curiosity_question": "Why does a woodpecker's brain survive impacts over a thousand times Earth's gravity?",
+      "first_second_hook": "A woodpecker slams its face into solid wood at twelve hundred Gs without getting concussed.",
+      "why_watch": "Incredible biological engineering vs human concussion physics.",
+      "visual_storytelling_opportunity": "3D translucent woodpecker head cutaway highlighting the wrap-around hyoid tongue bone and tiny brain.",
+      "potential_audience": "Biology, biomechanics, and engineering viewers",
+      "suggested_duration_sec": 43,
+      "research_sources": [
+        "Current Biology (Van Wassenbergh et al.): Woodpecker Cranial Biomechanics",
+        "Smithsonian Magazine: How Woodpeckers Avoid Concussions"
+      ],
+      "originality_assessment": "Uses up-to-date biomechanics findings (small brain size + stiff beak, dispelling older shock-sponge myths).",
+      "metrics": {"curiosity": 9.0, "emotional_engagement": 8.4, "visual_potential": 9.3, "simplicity": 8.7, "retention_potential": 8.9, "topic_originality": 8.8},
+      "facts": {
+        "context": "Every strike subjects the bird's head to forces over ten times stronger than a human concussion threshold.",
+        "escalation_1": "Recent high-speed biomechanics studies overturned the old myth that its skull acts like a soft cushion—that would waste pecking power.",
+        "escalation_2": "Instead, a woodpecker's brain is tiny and lightweight, meaning far less pressure hits delicate tissue during deceleration.",
+        "payoff": "Combined with minimal fluid space inside the skull, its brain stays rock-steady while its stiff beak drills straight into oak."
+      },
+      "environment": "science_lab",
+      "props": ["tree_trunk", "skull_cutaway", "g_force_meter"]
+    },
+    {
+      "id": "obj_microwave_mesh",
+      "category": "Everyday objects",
+      "content_type": "factual_educational",
+      "title": "Why You Can See Through a Microwave Door Without Cooking Your Eyes",
+      "curiosity_question": "How do tiny holes in a microwave door block invisible radiation while letting light pass right through?",
+      "first_second_hook": "Those tiny holes on your microwave door are doing an invisible physics trick right now.",
+      "why_watch": "Transforms an overlooked kitchen appliance into a memorable wave-physics lesson.",
+      "visual_storytelling_opportunity": "3D zoom into perforated metal screen showing long red microwaves bouncing back while short light waves zip through.",
+      "potential_audience": "Everyday science learners, curious viewers",
+      "suggested_duration_sec": 38,
+      "research_sources": [
+        "NIST Electromagnetics Reference: Faraday Cage & Microwave Aperture Attenuation",
+        "Encyclopaedia Britannica: Microwave Oven Waveguide & Mesh Shielding"
+      ],
+      "originality_assessment": "Visual scale comparison between 12cm microwave wavelength and 1mm mesh holes is effortlessly clear.",
+      "metrics": {"curiosity": 8.9, "emotional_engagement": 8.2, "visual_potential": 9.4, "simplicity": 9.4, "retention_potential": 8.8, "topic_originality": 8.6},
+      "facts": {
+        "context": "Microwaves heat your food using electromagnetic waves roughly twelve centimeters long—about the width of your hand.",
+        "escalation_1": "The metal mesh in the door has holes only one millimeter wide, acting as a Faraday cage.",
+        "escalation_2": "Because twelve-centimeter waves cannot squeeze through one-millimeter openings, they bounce right back into the oven.",
+        "payoff": "Visible light waves are hundreds of thousands of times smaller, so they slip through effortlessly—letting you watch your popcorn safely."
+      },
+      "environment": "workshop",
+      "props": ["microwave_door_mesh", "wave_emitter", "popcorn_bowl"]
+    },
+    {
+      "id": "obj_ballpoint_pen",
+      "category": "Everyday objects",
+      "content_type": "factual_educational",
+      "title": "The Microscopic Engineering Secret Inside Every Ballpoint Pen",
+      "curiosity_question": "Why does a two-dollar pen never leak in your pocket yet write smoothly on paper?",
+      "first_second_hook": "Zoom inside a cheap pen tip and you will find precision engineering tighter than a watch.",
+      "why_watch": "Reveals hidden micro-machining inside an object everyone holds daily.",
+      "visual_storytelling_opportunity": "3D macro cutaway of tungsten carbide ball spinning inside brass socket transferring ink film.",
+      "potential_audience": "Design, engineering, and everyday object fans",
+      "suggested_duration_sec": 40,
+      "research_sources": [
+        "IEEE Spectrum / Materials Science: Tungsten Carbide Ballpoint Manufacturing Tolerances",
+        "Smithsonian: History & Mechanics of the Biro Ballpoint Pen"
+      ],
+      "originality_assessment": "Macro 3D cutaway turns mundane stationery into high-precision mechanical storytelling.",
+      "metrics": {"curiosity": 8.6, "emotional_engagement": 7.9, "visual_potential": 9.2, "simplicity": 9.1, "retention_potential": 8.5, "topic_originality": 8.8},
+      "facts": {
+        "context": "At the tip sits a tiny sphere often made of tungsten carbide, nearly as hard as diamond.",
+        "escalation_1": "It rests inside a socket with microscopic gaps measured in mere microns—just enough for thick oil-based ink to coat its back half.",
+        "escalation_2": "When you drag the pen across paper, friction spins the ball, rolling ink down onto the fibers.",
+        "payoff": "Lift the pen, and gravity plus capillary seal locks the ball back against the rim—drying ink instantly while sealing the tube airtight."
+      },
+      "environment": "workshop",
+      "props": ["giant_pen_tip", "tungsten_sphere", "ink_chamber"]
+    },
+    {
+      "id": "tech_gps_relativity",
+      "category": "Technology",
+      "content_type": "factual_educational",
+      "title": "Why Your Phone's GPS Would Drift 7 Miles a Day Without Einstein",
+      "curiosity_question": "How does Einstein's theory of relativity keep your map app on the right street?",
+      "first_second_hook": "Without Einstein's weird time equation, your phone's GPS would miss your house by miles.",
+      "why_watch": "Connects abstract spacetime physics directly to a smartphone in your pocket.",
+      "visual_storytelling_opportunity": "3D orbit ring of GPS satellites with diverging digital clock ticks vs Earth surface phone pin.",
+      "potential_audience": "Tech fans, physics students, smartphone users",
+      "suggested_duration_sec": 45,
+      "research_sources": [
+        "NIST / Living Reviews in Relativity (Ashby): Relativity in the Global Positioning System",
+        "NASA: GPS Atomic Clocks and Time Dilation"
+      ],
+      "originality_assessment": "Visualizes competing special and general relativity clock offsets clearly on a 3D globe.",
+      "metrics": {"curiosity": 9.1, "emotional_engagement": 8.3, "visual_potential": 9.2, "simplicity": 8.4, "retention_potential": 8.9, "topic_originality": 8.5},
+      "facts": {
+        "context": "GPS satellites orbit twenty thousand kilometers above Earth, carrying atomic clocks accurate to billionths of a second.",
+        "escalation_1": "Because those satellites race at fourteen thousand kilometers per hour, special relativity slows their clocks by seven microseconds daily.",
+        "escalation_2": "But weaker gravity in high orbit speeds those same clocks up by forty-five microseconds—leaving a net gain of thirty-eight microseconds every day.",
+        "payoff": "Since light travels three hundred meters per microsecond, engineers pre-tune satellite clocks for relativity—otherwise navigation errors would pile up by over ten kilometers daily."
+      },
+      "environment": "space_void",
+      "props": ["gps_satellite", "atomic_clock", "earth_globe"]
+    },
+    {
+      "id": "tech_touchscreen",
+      "category": "Technology",
+      "content_type": "factual_educational",
+      "title": "How Your Smartphone Glass Knows Where Your Finger Is",
+      "curiosity_question": "How does completely solid glass detect your fingertip without bending or pressing a button?",
+      "first_second_hook": "Your phone screen does not feel pressure—it literally borrows electricity from your skin.",
+      "why_watch": "Explains an action people perform thousands of times a day using clear 3D electric fields.",
+      "visual_storytelling_opportunity": "3D exploded glass stack showing glowing diamond capacitor grid distorting near a fingertip.",
+      "potential_audience": "Tech enthusiasts, students, everyday viewers",
+      "suggested_duration_sec": 39,
+      "research_sources": [
+        "IEEE: Mutual-Capacitance Projected Touch Screen Architecture",
+        "NIST Materials & Electronics: Indium Tin Oxide Transparent Conductors"
+      ],
+      "originality_assessment": "3D glowing electric-field lines bending toward a finger make capacitance intuitive.",
+      "metrics": {"curiosity": 8.8, "emotional_engagement": 8.1, "visual_potential": 9.3, "simplicity": 9.0, "retention_potential": 8.7, "topic_originality": 8.3},
+      "facts": {
+        "context": "Beneath the outer glass lies an invisible grid of transparent conductive rows and columns coated in indium tin oxide.",
+        "escalation_1": "Each intersection holds a tiny electric field waiting like a balanced scale.",
+        "escalation_2": "Because the human body naturally conducts electricity, your fingertip pulls some of that electric field away the instant it touches the glass.",
+        "payoff": "A micro-chip measures that exact drop in capacitance across the grid in milliseconds—pinpointing multiple fingers even before you press hard."
+      },
+      "environment": "science_lab",
+      "props": ["exploded_phone_screen", "electric_field_grid", "capacitance_meter"]
+    },
+    {
+      "id": "misc_cactus_water",
+      "category": "Dangerous misconceptions",
+      "content_type": "factual_educational",
+      "title": "Never Drink Cactus Water in the Desert — Here Is Why",
+      "curiosity_question": "Why can drinking raw cactus pulp in an emergency actually dehydrate you faster?",
+      "first_second_hook": "Never drink water from a wild cactus if you are lost in the desert.",
+      "why_watch": "Counters a classic survival cartoon myth with life-saving chemistry.",
+      "visual_storytelling_opportunity": "3D cutaway of saguaro tissue revealing bitter alkaloid crystals vs rare barrel cactus myth.",
+      "potential_audience": "Survival, outdoor, and myth-busting audiences",
+      "suggested_duration_sec": 40,
+      "research_sources": [
+        "National Park Service (NPS): Desert Survival & Cactus Toxicity Warnings",
+        "CDC / Wilderness Medical Society: Dehydration & Toxic Plant Alkaloids"
+      ],
+      "originality_assessment": "Sharp myth-busting framing paired with 3D cellular toxin cross-section.",
+      "metrics": {"curiosity": 9.3, "emotional_engagement": 8.9, "visual_potential": 8.9, "simplicity": 9.3, "retention_potential": 9.2, "topic_originality": 8.6},
+      "facts": {
+        "context": "Movies make desert cacti look like giant living canteens waiting to save thirsty travelers.",
+        "escalation_1": "In reality, most wild cacti pack their juicy pulp with toxic alkaloids, oxalic acid, and bitter defensive chemicals.",
+        "escalation_2": "Swallowing that fluid triggers violent nausea, diarrhea, and vomiting—draining even more precious water from your body.",
+        "payoff": "Survival experts warn that only specific treated fruits like prickly pear are safe; raw cactus sap speeds up dehydration when you need water most."
+      },
+      "environment": "desert_ruins",
+      "props": ["saguaro_cactus", "toxin_crystal", "canteen"]
+    },
+    {
+      "id": "misc_frostbite_hot_water",
+      "category": "Dangerous misconceptions",
+      "content_type": "factual_educational",
+      "title": "Why You Should Never Rub Snow or Pour Hot Water on Frostbite",
+      "curiosity_question": "Why does warming frozen fingers too fast cause worse tissue damage?",
+      "first_second_hook": "Never pour hot water on frostbitten hands because it causes hidden second burns.",
+      "why_watch": "Urgent practical safety science with dramatic cellular animation.",
+      "visual_storytelling_opportunity": "3D frozen capillary crystals thawing gently in warm water vs shattering under friction or scalding.",
+      "potential_audience": "General public, winter travelers, first-aid learners",
+      "suggested_duration_sec": 41,
+      "research_sources": [
+        "CDC: Frostbite Prevention & First Aid Rewarming Guidelines",
+        "Mayo Clinic / Wilderness Medical Society: Ice Crystal Tissue Injury"
+      ],
+      "originality_assessment": "Microscopic 3D ice-crystal needle visualization clarifies first-aid rules immediately.",
+      "metrics": {"curiosity": 9.0, "emotional_engagement": 8.8, "visual_potential": 9.1, "simplicity": 9.2, "retention_potential": 9.0, "topic_originality": 8.5},
+      "facts": {
+        "context": "During frostbite, tiny sharp ice crystals literally form inside and between your skin cells.",
+        "escalation_1": "If you rub snow on numb skin, those microscopic ice needles saw right through delicate cell walls.",
+        "escalation_2": "Pouring hot water is just as dangerous because numb nerves cannot feel heat—causing severe burns on top of frozen tissue.",
+        "payoff": "Medical guidelines recommend slow rewarming in lukewarm water around thirty-eight to forty degrees Celsius once you are safely out of the cold."
+      },
+      "environment": "anatomy_stage",
+      "props": ["frozen_cell_cluster", "thermometer_gauge", "water_bath"]
+    },
+    {
+      "id": "hyp_earth_stops_spinning",
+      "category": "Unusual hypothetical situations",
+      "content_type": "hypothetical_entertainment",
+      "title": "What Would Happen If Earth Stopped Spinning for Just One Second?",
+      "curiosity_question": "If Earth's rotation paused for a single heartbeat, would everything fly sideways?",
+      "first_second_hook": "Imagine Earth stopped spinning for just one second—here is what physics says would happen.",
+      "why_watch": "Classic physics thought experiment made visceral through everyday momentum.",
+      "visual_storytelling_opportunity": "3D miniature globe halting while buildings, oceans, and atmosphere streak eastward at supersonic speed.",
+      "potential_audience": "Science fiction & physics thought-experiment fans",
+      "suggested_duration_sec": 46,
+      "research_sources": [
+        "Hypothetical physics calculation grounded in NASA Earth Fact Sheet (equatorial velocity ~1,670 km/h) and Newton's First Law"
+      ],
+      "originality_assessment": "Clearly labeled hypothetical scenario built strictly on real rotational momentum numbers.",
+      "metrics": {"curiosity": 9.6, "emotional_engagement": 9.2, "visual_potential": 9.7, "simplicity": 8.8, "retention_potential": 9.4, "topic_originality": 7.9},
+      "facts": {
+        "context": "Hypothetically, even though you feel still right now, Earth's equator spins eastward at over sixteen hundred kilometers per hour.",
+        "escalation_1": "By Newton's first law of motion, if the solid ground suddenly braked, everything not anchored to bedrock would keep moving.",
+        "escalation_2": "Oceans, buildings, and supersonic winds faster than a jetliner would surge eastward across continents.",
+        "payoff": "Even restarting one second later could not undo the momentum chaos—making Earth's steady spin one of gravity's quietest lifesavers."
+      },
+      "environment": "space_void",
+      "props": ["earth_globe", "velocity_vector_arrow", "shockwave_ring"]
+    },
+    {
+      "id": "hyp_double_gravity",
+      "category": "Unusual hypothetical situations",
+      "content_type": "hypothetical_entertainment",
+      "title": "What Would Happen to Your Body If Earth's Gravity Instantly Doubled?",
+      "curiosity_question": "Could human bones and hearts even function at two Gs all day long?",
+      "first_second_hook": "Imagine waking up tomorrow weighing twice as much without gaining a single pound.",
+      "why_watch": "Relatable thought experiment blending human anatomy with planetary physics.",
+      "visual_storytelling_opportunity": "3D character struggling against heavy downward force arrows while blood pressure gauge spikes.",
+      "potential_audience": "Space, biology, and what-if audiences",
+      "suggested_duration_sec": 44,
+      "research_sources": [
+        "Hypothetical scenario grounded in NASA Human Centrifuge 2G physiology studies & Newton's Law of Gravitation"
+      ],
+      "originality_assessment": "Applies real NASA centrifuge 2G findings to an engaging hypothetical world.",
+      "metrics": {"curiosity": 9.2, "emotional_engagement": 8.8, "visual_potential": 9.1, "simplicity": 9.0, "retention_potential": 9.0, "topic_originality": 8.4},
+      "facts": {
+        "context": "In this thought experiment, doubling Earth's gravity immediately doubles your weight while leaving your muscle strength unchanged.",
+        "escalation_1": "Simple stairs would feel like carrying an identical twin on your back, exhausting legs and spine within minutes.",
+        "escalation_2": "Worse, your heart would have to pump twice as hard to push blood upward to your brain against extra downward pull.",
+        "payoff": "Over generations, taller trees and creatures would vanish, leaving shorter, thicker skeletons built to survive a heavier world."
+      },
+      "environment": "science_lab",
+      "props": ["weight_scale", "gravity_arrow", "heart_pump_model"]
+    },
+    {
+      "id": "geo_dead_sea",
+      "category": "Geography",
+      "content_type": "factual_educational",
+      "title": "Why It Is Almost Impossible to Sink in the Dead Sea",
+      "curiosity_question": "How does salty desert water hold an adult human afloat like a cork?",
+      "first_second_hook": "Why can you float upright reading a book in the Dead Sea without kicking once?",
+      "why_watch": "Striking travel phenomenon explained through crisp 3D buoyancy math.",
+      "visual_storytelling_opportunity": "3D cross-section tank comparing freshwater vs hypersaline brine packed with glowing salt ions.",
+      "potential_audience": "Geography, travel, and physics viewers",
+      "suggested_duration_sec": 38,
+      "research_sources": [
+        "USGS Water Science School: Salinity & Water Density",
+        "Encyclopaedia Britannica: Dead Sea (~34% salinity, ~1.24 kg/L density)"
+      ],
+      "originality_assessment": "Side-by-side 3D molecular density comparison makes Archimedes' principle instantly visible.",
+      "metrics": {"curiosity": 8.7, "emotional_engagement": 8.2, "visual_potential": 9.0, "simplicity": 9.3, "retention_potential": 8.6, "topic_originality": 8.0},
+      "facts": {
+        "context": "Fed by rivers in an intense desert basin with no outlet, the Dead Sea loses pure water to evaporation every single day.",
+        "escalation_1": "All the dissolved minerals stay behind, pushing salinity to roughly thirty-four percent—nearly ten times saltier than the ocean.",
+        "escalation_2": "Packed with extra sodium and chloride ions, each liter of Dead Sea water weighs about one point two four kilograms.",
+        "payoff": "Since the human body averages closer to one kilogram per liter, buoyant upward force wins effortlessly—bobbing you right to the surface."
+      },
+      "environment": "desert_ruins",
+      "props": ["buoyancy_tank", "salt_crystal_lattice", "floating_figure"]
+    },
+    {
+      "id": "geo_mariana_pressure",
+      "category": "Geography",
+      "content_type": "factual_educational",
+      "title": "What Would Crush a Submarine at the Bottom of the Mariana Trench?",
+      "curiosity_question": "How extreme is the water pressure eleven kilometers beneath the Pacific Ocean?",
+      "first_second_hook": "At the bottom of the ocean, water presses hard enough to crush steel like a soda can.",
+      "why_watch": "Deep-sea scale and extreme engineering pressure captivate viewers.",
+      "visual_storytelling_opportunity": "3D vertical depth descent meter dropping past Everest height into glowing abyssal pressure arrows.",
+      "potential_audience": "Geography, ocean, and engineering audiences",
+      "suggested_duration_sec": 44,
+      "research_sources": [
+        "NOAA Ocean Exploration: Challenger Deep Pressure (~1,086 bar / ~15,750 psi)",
+        "Woods Hole Oceanographic Institution: Deep Submergence Hull Design"
+      ],
+      "originality_assessment": "Uses a vertical 9:16 depth descent that fits phone screens natively.",
+      "metrics": {"curiosity": 9.2, "emotional_engagement": 8.7, "visual_potential": 9.5, "simplicity": 8.9, "retention_potential": 9.0, "topic_originality": 8.2},
+      "facts": {
+        "context": "Challenger Deep sits nearly eleven kilometers down—deeper than Mount Everest is tall.",
+        "escalation_1": "Every ten meters deeper adds another full atmosphere of water weight stacked overhead.",
+        "escalation_2": "At the trench floor, pressure reaches over one thousand atmospheres—like balancing fifty jumbo jets on top of one car.",
+        "payoff": "That is why deep-sea submersibles use thick titanium spheres instead of flat panels, spreading crushing force evenly across a perfect curve."
+      },
+      "environment": "deep_ocean",
+      "props": ["titanium_sphere", "depth_gauge", "pressure_arrows"]
+    },
+    {
+      "id": "eng_airplane_windows",
+      "category": "Engineering",
+      "content_type": "factual_educational",
+      "title": "Why Airplane Windows Are Always Round and Have a Tiny Pin-Hole",
+      "curiosity_question": "How did square airplane windows cause mid-air disasters in the 1950s?",
+      "first_second_hook": "That tiny hole at the bottom of an airplane window exists for a life-saving reason.",
+      "why_watch": "Combines a familiar travel detail with dramatic aerospace failure history.",
+      "visual_storytelling_opportunity": "3D stress-heatmap glowing red on sharp square window corners vs smooth blue round frame.",
+      "potential_audience": "Aviation, engineering, and curious travelers",
+      "suggested_duration_sec": 45,
+      "research_sources": [
+        "NASA / FAA Stress Concentration Engineering Principles",
+        "Smithsonian / UK Royal Aircraft Establishment: 1954 de Havilland Comet Investigation"
+      ],
+      "originality_assessment": "Shows 3D stress concentration heatmap and three-pane bleed-hole airflow together.",
+      "metrics": {"curiosity": 9.4, "emotional_engagement": 8.8, "visual_potential": 9.4, "simplicity": 9.0, "retention_potential": 9.2, "topic_originality": 8.7},
+      "facts": {
+        "context": "In the nineteen-fifties, early jetliners used square windows—and tragic mid-air breakups baffled engineers.",
+        "escalation_1": "As cabins pressurized and depressurized on every flight, sharp ninety-degree corners concentrated stress until tiny cracks tore open.",
+        "escalation_2": "Switching to rounded corners spread stress smoothly around the frame—and engineers added three acrylic panes for backup safety.",
+        "payoff": "That tiny bleed hole in the inner pane balances cabin air pressure so only the strong outer pane takes the brunt, while keeping frost off your view."
+      },
+      "environment": "workshop",
+      "props": ["aircraft_window_panel", "stress_heatmap", "airflow_arrows"]
+    },
+    {
+      "id": "eng_suspension_bridge",
+      "category": "Engineering",
+      "content_type": "factual_educational",
+      "title": "Why Bridges Are Built With Gaps That Look Broken",
+      "curiosity_question": "Why do massive steel bridges intentionally leave toothed metal gaps across the road?",
+      "first_second_hook": "Those weird metal teeth on bridges are the only thing stopping roads from buckling in summer.",
+      "why_watch": "Turns an everyday bumpy drive sound into clever thermal-expansion engineering.",
+      "visual_storytelling_opportunity": "3D bridge deck expanding under warm sun rays while interlocking steel expansion fingers slide smoothly.",
+      "potential_audience": "Engineering fans, commuters, students",
+      "suggested_duration_sec": 38,
+      "research_sources": [
+        "NIST / Federal Highway Administration (FHWA): Bridge Expansion Joint Design",
+        "American Society of Civil Engineers: Thermal Expansion in Steel Structures"
+      ],
+      "originality_assessment": "Exaggerated 3D thermal expansion animation shows invisible millimeter shifts dramatically.",
+      "metrics": {"curiosity": 8.7, "emotional_engagement": 8.0, "visual_potential": 9.0, "simplicity": 9.2, "retention_potential": 8.6, "topic_originality": 8.9},
+      "facts": {
+        "context": "When sunlight heats a long steel bridge, atoms vibrate faster and push slightly farther apart.",
+        "escalation_1": "Across a kilometer of steel, a thirty-degree temperature swing can stretch the bridge by more than thirty centimeters.",
+        "escalation_2": "If the roadway were poured as one solid locked slab, unstoppable thermal force would crack concrete and buckle girders.",
+        "payoff": "Finger expansion joints act like sliding knuckles—giving the entire bridge room to breathe safely between winter freeze and summer heat."
+      },
+      "environment": "city_street",
+      "props": ["bridge_expansion_joint", "sun_lamp", "thermometer_gauge"]
+    },
+    {
+      "id": "myst_sailing_stones",
+      "category": "Mystery and unexplained phenomena",
+      "content_type": "factual_educational",
+      "title": "How 700-Pound Boulders Moved Across Death Valley by Themselves",
+      "curiosity_question": "How did heavy rocks carve long trails across dry desert mud when nobody was watching?",
+      "first_second_hook": "For decades, massive rocks slid across Death Valley leaving trails with zero footprints.",
+      "why_watch": "Genuine century-old mystery finally cracked by patient GPS time-lapse science.",
+      "visual_storytelling_opportunity": "3D desert playa flooding with paper-thin ice sheets pushing boulders gently in slow winter wind.",
+      "potential_audience": "Mystery, nature, and science-detective fans",
+      "suggested_duration_sec": 44,
+      "research_sources": [
+        "PLOS ONE (Norris et al., 2014): Sliding Rocks on Racetrack Playa, Death Valley",
+        "National Park Service / Scripps Institution of Oceanography: Racetrack Playa GPS Study"
+      ],
+      "originality_assessment": "Transforms a famous mysterious phenomenon into a clean 3D detective reveal.",
+      "metrics": {"curiosity": 9.3, "emotional_engagement": 8.6, "visual_potential": 9.3, "simplicity": 8.9, "retention_potential": 9.1, "topic_originality": 8.8},
+      "facts": {
+        "context": "On Death Valley's flat Racetrack Playa, boulders weighing hundreds of kilograms sat at the ends of mysterious mud tracks.",
+        "escalation_1": "For years no one saw them move—until scientists attached GPS trackers and time-lapse cameras in twenty fourteen.",
+        "escalation_2": "Rare winter rain flooded the clay flat and froze overnight into windowpane-thin sheets of floating ice.",
+        "payoff": "As morning sun cracked those huge ice panels, even a light breeze shoved them like giant sails—slowly pushing heavy boulders across slick mud."
+      },
+      "environment": "desert_ruins",
+      "props": ["playa_boulder", "ice_sheet", "gps_tracker"]
+    },
+    {
+      "id": "myst_hum_taos",
+      "category": "Mystery and unexplained phenomena",
+      "content_type": "factual_educational",
+      "title": "The Unsolved Mystery of the Low Hum Only 2% of People Can Hear",
+      "curiosity_question": "Why do residents in specific towns hear a faint diesel-like hum nobody can record cleanly?",
+      "first_second_hook": "In several towns worldwide, a mysterious low hum drives certain listeners crazy while neighbors hear nothing.",
+      "why_watch": "Leaves room for genuine scientific uncertainty without making up paranormal claims.",
+      "visual_storytelling_opportunity": "3D acoustic wave rings oscillating around an ear canal and industrial pipeline network.",
+      "potential_audience": "Mystery & acoustic science viewers",
+      "suggested_duration_sec": 43,
+      "research_sources": [
+        "Encyclopaedia Britannica / University of New Mexico: Taos Hum Acoustic Survey",
+        "Acoustical Society of America: Low-Frequency Infrasound & Otoacoustic Emissions"
+      ],
+      "originality_assessment": "Honest mystery storytelling distinguishing proven contributors from still-unexplained cases.",
+      "metrics": {"curiosity": 9.1, "emotional_engagement": 8.5, "visual_potential": 8.8, "simplicity": 8.6, "retention_potential": 8.9, "topic_originality": 9.1},
+      "facts": {
+        "context": "From Taos, New Mexico to Bristol, England, small groups of people have reported a steady low hum indoors at night.",
+        "escalation_1": "Sensitive microphones failed to pinpoint one universal source, yet sufferers often measured the pitch around forty to eighty hertz.",
+        "escalation_2": "Investigations solved specific local cases—pointing to high-pressure gas pipelines, HVAC resonance, or even spontaneous inner-ear vibrations.",
+        "payoff": "Yet in several towns, no single machine matched every report—leaving scientists unsure whether multiple hidden low-frequency sources overlap."
+      },
+      "environment": "city_street",
+      "props": ["sound_wave_rings", "ear_model", "pipeline_segment"]
+    }
+  ]
+}

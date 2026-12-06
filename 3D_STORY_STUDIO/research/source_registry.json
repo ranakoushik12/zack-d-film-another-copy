@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "verification_policy": {
+    "separate_factual_and_hypothetical": true,
+    "require_credible_source_for_factual": true,
+    "never_present_hypotheticals_as_real": true
+  },
+  "credible_sources": [
+    {
+      "id": "nih_nlm",
+      "name": "NIH / National Library of Medicine (PubMed)",
+      "domain": "biology_medicine",
+      "url": "https://www.ncbi.nlm.nih.gov/",
+      "reliability": "peer_reviewed_primary"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA Science & JPL",
+      "domain": "space_astronomy",
+      "url": "https://science.nasa.gov/",
+      "reliability": "agency_primary"
+    },
+    {
+      "id": "nist",
+      "name": "National Institute of Standards and Technology (NIST)",
+      "domain": "physics_engineering",
+      "url": "https://www.nist.gov/",
+      "reliability": "standards_primary"
+    },
+    {
+      "id": "usgs",
+      "name": "U.S. Geological Survey (USGS)",
+      "domain": "geography_earth",
+      "url": "https://www.usgs.gov/",
+      "reliability": "agency_primary"
+    },
+    {
+      "id": "smithsonian",
+      "name": "Smithsonian Institution",
+      "domain": "history_biology",
+      "url": "https://www.si.edu/",
+      "reliability": "museum_research"
+    },
+    {
+      "id": "ieee",
+      "name": "IEEE Spectrum & Engineering Archive",
+      "domain": "technology_engineering",
+      "url": "https://spectrum.ieee.org/",
+      "reliability": "professional_engineering"
+    },
+    {
+      "id": "apa",
+      "name": "American Psychological Association (APA)",
+      "domain": "psychology",
+      "url": "https://www.apa.org/",
+      "reliability": "scientific_association"
+    },
+    {
+      "id": "noaa",
+      "name": "NOAA Ocean Exploration",
+      "domain": "oceanography_animals",
+      "url": "https://oceanexplorer.noaa.gov/",
+      "reliability": "agency_primary"
+    },
+    {
+      "id": "cdc",
+      "name": "Centers for Disease Control and Prevention (CDC)",
+      "domain": "safety_misconceptions",
+      "url": "https://www.cdc.gov/",
+      "reliability": "public_health_primary"
+    },
+    {
+      "id": "britannica",
+      "name": "Encyclopaedia Britannica Science & History",
+      "domain": "general_reference",
+      "url": "https://www.britannica.com/",
+      "reliability": "editorial_reference"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Python & Virtualenv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & Environment
+.env
+kaggle.json
+*credentials*.json
+
+# Large rendered outputs & temporary frames (keep repo lightweight)
+3D_STORY_STUDIO/output/
+!3D_STORY_STUDIO/output/.gitkeep
+*.mp4
+*.wav
+*.mp3
+*.png
+frames_*/
+
+# Logs & OS artifacts
+*.log
+.DS_Store

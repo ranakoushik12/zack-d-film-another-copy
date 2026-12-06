@@ -1,0 +1,15 @@
+{
+  "character_id": "kip_lumen",
+  "palette_name": "Lumen Terracotta & Slate",
+  "swatches": {
+    "skin_warm_olive": "#D29B76",
+    "vest_terracotta_amber": "#C95B34",
+    "shirt_slate_teal": "#214E59",
+    "trousers_charcoal": "#272C33",
+    "boots_espresso": "#3E271E",
+    "brass_accent": "#C79A3B",
+    "hair_dark_chestnut": "#3B261C",
+    "iris_amber_hazel": "#C9822B",
+    "studio_accent_cyan": "#33C3DF"
+  }
+}

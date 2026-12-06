@@ -1,0 +1,12 @@
+# Core runtime & media dependencies
+PyYAML>=6.0.1
+numpy>=1.26.0
+Pillow>=10.0.0
+scipy>=1.11.0
+soundfile>=0.12.1
+
+# Optional online TTS (free Microsoft Edge TTS voice synthesis)
+edge-tts>=6.1.12
+
+# Development & testing
+pytest>=8.0.0

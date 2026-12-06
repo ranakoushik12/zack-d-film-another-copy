@@ -1,0 +1,53 @@
+{
+  "environments": {
+    "science_lab": {
+      "sky_top_hex": "#101828",
+      "sky_bottom_hex": "#1F2E47",
+      "floor_hex": "#1B2230",
+      "accent_hex": "#33C3DF",
+      "description": "Clean cinematic 3D science laboratory with subtle volumetric depth grid"
+    },
+    "anatomy_stage": {
+      "sky_top_hex": "#180F24",
+      "sky_bottom_hex": "#2D1E3E",
+      "floor_hex": "#1E162B",
+      "accent_hex": "#FF6B8B",
+      "description": "Medical darkroom stage with warm rim highlights for anatomical cutaways"
+    },
+    "space_void": {
+      "sky_top_hex": "#040711",
+      "sky_bottom_hex": "#0B162C",
+      "floor_hex": "#0A101E",
+      "accent_hex": "#60A5FA",
+      "description": "Deep cosmic starfield stage with crisp key rim light"
+    },
+    "city_street": {
+      "sky_top_hex": "#162436",
+      "sky_bottom_hex": "#334E68",
+      "floor_hex": "#262B33",
+      "accent_hex": "#F59E0B",
+      "description": "Stylized urban miniature diorama stage"
+    },
+    "workshop": {
+      "sky_top_hex": "#1F1A17",
+      "sky_bottom_hex": "#362C25",
+      "floor_hex": "#28211C",
+      "accent_hex": "#E07A38",
+      "description": "Warm industrial workbench stage with brass & steel tools"
+    },
+    "deep_ocean": {
+      "sky_top_hex": "#031624",
+      "sky_bottom_hex": "#08334D",
+      "floor_hex": "#062133",
+      "accent_hex": "#22D3EE",
+      "description": "Abyssal underwater stage with cyan caustic shafts"
+    },
+    "desert_ruins": {
+      "sky_top_hex": "#2B1D14",
+      "sky_bottom_hex": "#6B4226",
+      "floor_hex": "#4A3222",
+      "accent_hex": "#FBBF24",
+      "description": "Sunlit arid basin diorama stage"
+    }
+  }
+}

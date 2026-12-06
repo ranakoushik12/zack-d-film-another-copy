@@ -1,0 +1,59 @@
+{
+  "character_id": "kip_lumen",
+  "display_name": "Kip Lumen",
+  "age_appearance": 24,
+  "proportions": {
+    "height_m": 1.74,
+    "head_height_m": 0.255,
+    "shoulder_width_m": 0.42,
+    "torso_length_m": 0.56,
+    "arm_length_m": 0.68,
+    "leg_length_m": 0.86,
+    "head_to_body_ratio": 6.8
+  },
+  "face_structure": {
+    "head_shape": "rounded_square_jaw",
+    "eye_shape": "almond_round",
+    "eye_width_m": 0.036,
+    "iris_color_hex": "#C9822B",
+    "hair_style": "short_tousled_with_left_cowlick",
+    "hair_color_hex": "#3B261C"
+  },
+  "skin_material": {
+    "skin_tone_hex": "#D29B76",
+    "base_color_linear": [0.644, 0.328, 0.179, 1.0],
+    "roughness": 0.48,
+    "subsurface_weight": 0.22,
+    "specular_ior_level": 0.42
+  },
+  "clothing": {
+    "vest": {"type": "quilted_field_vest", "color_hex": "#C95B34", "roughness": 0.68},
+    "shirt": {"type": "ribbed_turtleneck", "color_hex": "#214E59", "roughness": 0.78},
+    "trousers": {"type": "articulated_utility_trousers", "color_hex": "#272C33", "roughness": 0.74},
+    "boots": {"type": "buckled_workshop_boots", "color_hex": "#3E271E", "buckle_hex": "#C79A3B"}
+  },
+  "distinguishing_features": [
+    "brass_pocket_magnifier_on_left_vest_strap",
+    "front_left_tousled_cowlick_tuft",
+    "amber_hazel_irises"
+  ],
+  "supported_expressions": [
+    "neutral",
+    "curious",
+    "surprised",
+    "concerned",
+    "focused",
+    "smiling"
+  ],
+  "supported_animations": [
+    "talking",
+    "walking",
+    "running",
+    "pointing",
+    "looking_surprised",
+    "looking_confused",
+    "explaining",
+    "falling",
+    "object_interaction"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "character_id": "kip_lumen",
+  "expressions": {
+    "neutral": {"brow_lift": 0.0, "eye_scale": 1.0, "mouth_open": 0.0, "smile": 0.2, "head_tilt_deg": 0.0},
+    "curious": {"brow_lift": 0.5, "eye_scale": 1.05, "mouth_open": 0.1, "smile": 0.1, "head_tilt_deg": 6.0},
+    "surprised": {"brow_lift": 1.0, "eye_scale": 1.22, "mouth_open": 0.7, "smile": 0.0, "head_tilt_deg": -3.0},
+    "concerned": {"brow_lift": -0.5, "eye_scale": 0.95, "mouth_open": 0.15, "smile": -0.4, "head_tilt_deg": -4.0},
+    "focused": {"brow_lift": -0.2, "eye_scale": 0.92, "mouth_open": 0.0, "smile": 0.0, "head_tilt_deg": 2.0},
+    "smiling": {"brow_lift": 0.3, "eye_scale": 1.0, "mouth_open": 0.25, "smile": 0.9, "head_tilt_deg": 3.0}
+  }
+}

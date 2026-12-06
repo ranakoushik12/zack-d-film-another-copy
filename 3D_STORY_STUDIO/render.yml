@@ -1,0 +1,65 @@
+# Root Rendering Configuration for 3D_STORY_STUDIO
+blender:
+  version: "4.2.8"
+  binary_path: ""
+  default_engine: "CYCLES"
+  fallback_engine: "BLENDER_EEVEE_NEXT"
+
+output:
+  resolution_x: 1080
+  resolution_y: 1920
+  aspect_ratio: "9:16"
+  fps: 30
+  format: "FFMPEG"
+  container: "MPEG4"
+  video_codec: "H264"
+  audio_codec: "AAC"
+  directories:
+    scenes: "output/scenes"
+    renders: "output/renders"
+    audio: "output/audio"
+    thumbnails: "output/thumbnails"
+    final_videos: "output/final_videos"
+
+quality_presets:
+  draft:
+    resolution_scale: 50
+    samples: 12
+    use_denoising: true
+    fps: 30
+    software_3d_width: 540
+    software_3d_height: 960
+  preview:
+    resolution_scale: 75
+    samples: 32
+    use_denoising: true
+    fps: 30
+    software_3d_width: 720
+    software_3d_height: 1280
+  production:
+    resolution_scale: 100
+    samples: 96
+    use_denoising: true
+    fps: 30
+    software_3d_width: 1080
+    software_3d_height: 1920
+
+render_device:
+  production_backend: "blender"
+  preview_backend: "software_3d"
+  backend: "blender"
+  prefer_gpu: true
+  cpu_threads: 4
+  cycles_device: "AUTO"
+  max_retries: 2
+
+scene_settings:
+  color_management: "AgX"
+  look: "Medium High Contrast"
+  exposure: 0.15
+  film_transparent: false
+  default_camera_lens_mm: 38.0
+  default_clip_start: 0.1
+  default_clip_end: 200.0
+  use_compositor: true
+  use_depth_of_field: true

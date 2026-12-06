@@ -1,0 +1,23 @@
+{
+  "template_version": "1.0",
+  "composition": "9:16 vertical (1080x1920)",
+  "required_scene_fields": [
+    "scene_number",
+    "beat",
+    "duration",
+    "narration",
+    "on_screen_text",
+    "environment",
+    "characters",
+    "character_position",
+    "character_expression",
+    "character_movement",
+    "camera_position",
+    "camera_movement",
+    "lighting",
+    "props",
+    "background_elements",
+    "sound_effects",
+    "transition"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "character_id": "dr_mira_solis",
+  "display_name": "Dr. Mira Solis",
+  "age_appearance": 38,
+  "role": "Specialist Physicist Mentor",
+  "proportions": {
+    "height_m": 1.70,
+    "head_to_body_ratio": 7.0
+  },
+  "clothing": {
+    "coat": {"type": "lab_coat", "color_hex": "#ECEAE4"},
+    "sweater": {"type": "turtleneck", "color_hex": "#5A2A4A"},
+    "glasses": {"type": "round_titanium", "color_hex": "#A9B2BC"}
+  },
+  "skin_material": {
+    "skin_tone_hex": "#E2B696",
+    "roughness": 0.45
+  }
+}

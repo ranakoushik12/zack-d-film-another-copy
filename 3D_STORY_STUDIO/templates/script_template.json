@@ -1,0 +1,21 @@
+{
+  "template_version": "1.0",
+  "framework": ["HOOK", "CONTEXT", "ESCALATION", "PAYOFF"],
+  "defaults": {
+    "target_duration_sec": 45,
+    "words_per_second": 2.5,
+    "aspect_ratio": "9:16"
+  },
+  "scene_schema": {
+    "scene_number": "int",
+    "beat": "HOOK | CONTEXT | ESCALATION | PAYOFF",
+    "duration_sec": "float",
+    "narration": "str",
+    "on_screen_text": "str",
+    "visual_description": "str",
+    "camera_direction": "str",
+    "character_action": "str",
+    "sound_effects": ["str"],
+    "transition": "str"
+  }
+}

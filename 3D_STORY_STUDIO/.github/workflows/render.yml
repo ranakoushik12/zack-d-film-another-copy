@@ -1,0 +1,90 @@
+name: 3D Story Studio Blender Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Quality preset (draft or preview)"
+        required: false
+        default: "draft"
+  push:
+    branches:
+      - main
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  validate-and-test:
+    name: Validate Config & Run Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r 3D_STORY_STUDIO/requirements.txt
+
+      - name: Validate configuration and run unit tests
+        run: |
+          cd 3D_STORY_STUDIO
+          python -c "from studio_core.config_loader import load_studio_config, load_render_config; load_studio_config(); cfg = load_render_config(); assert cfg['render_device']['production_backend'] == 'blender'; print('Configs valid')"
+          python -m unittest tests/test_animation_and_yaml.py tests/test_rendering_and_qc.py tests/test_character_consistency.py tests/test_idea_generator.py tests/test_script_and_retention.py tests/test_storyboard_and_scenes.py -v
+
+  blender-acceptance-render:
+    name: Blender 10s Acceptance Test (CPU)
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg and Blender 4.2.8 LTS
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xz-utils libxrender1 libxi6 libxkbcommon0 libgl1 libxxf86vm1 libxfixes3 libsm6 curl
+          BLENDER_VER="4.2.8"
+          BLENDER_TAR="blender-${BLENDER_VER}-linux-x64.tar.xz"
+          curl -fsSL "https://download.blender.org/release/Blender4.2/${BLENDER_TAR}" -o "/tmp/${BLENDER_TAR}"
+          tar -xf "/tmp/${BLENDER_TAR}" -C /tmp
+          sudo ln -sf "/tmp/blender-${BLENDER_VER}-linux-x64/blender" /usr/local/bin/blender
+          blender --version
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r 3D_STORY_STUDIO/requirements.txt
+
+      - name: Render 10-second Blender Acceptance Test
+        run: |
+          cd 3D_STORY_STUDIO
+          QUALITY="${{ github.event.inputs.quality || 'draft' }}"
+          python render_blender.py --acceptance-test --quality "$QUALITY" --output-dir output/acceptance_test
+
+      - name: Upload rendered acceptance video and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-blender-acceptance-test
+          path: |
+            3D_STORY_STUDIO/output/acceptance_test/acceptance_test_10s.mp4
+            3D_STORY_STUDIO/output/acceptance_test/acceptance_technical_report.json
+            3D_STORY_STUDIO/output/acceptance_test/acceptance_technical_report.md
+            3D_STORY_STUDIO/output/acceptance_test/blender_acceptance_test.log
+          if-no-files-found: warn
