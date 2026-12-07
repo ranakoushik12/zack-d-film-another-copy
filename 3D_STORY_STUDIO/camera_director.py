@@ -51,8 +51,9 @@ def setup_camera_director(
             t_start, t_end = (0.18, 0.10, 1.26), (0.12, 0.05, 1.32)
             lens = 35.0
         elif shot_type == "closeup_reaction":
-            c_start, c_end = (-0.18, -2.15, 1.62), (0.05, -1.92, 1.60)
-            t_start, t_end = (0.0, 0.0, 1.56), (0.0, 0.0, 1.58)
+            fx = float(focus_target_loc[0])
+            c_start, c_end = (fx - 0.14, -1.78, 1.62), (fx + 0.05, -1.55, 1.60)
+            t_start, t_end = (fx, 0.0, 1.56), (fx, 0.0, 1.58)
             lens = 55.0
         elif shot_type == "object_focus":
             c_start, c_end = (0.25, -2.30, 1.48), (0.48, -1.95, 1.38)

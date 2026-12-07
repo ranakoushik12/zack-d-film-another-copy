@@ -115,6 +115,30 @@ def _deform_head_topology(bm: Any) -> None:
         v.co.x, v.co.y, v.co.z = x, y, z
 
 
+def _deform_hair_crown_topology(bm: Any) -> None:
+    """Sculpt a hair cap covering top, back, and temples while keeping the front face unobstructed."""
+    import bmesh  # type: ignore
+
+    bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=0.129)
+    for v in bm.verts:
+        x, y, z = v.co.x, v.co.y, v.co.z
+        # Stretch vertically slightly for natural head crown
+        z *= 1.08
+        y *= 1.06
+        # Carve out front face opening so forehead, brows, eyes, nose, and mouth stay fully visible
+        if y < 0.01 and z < 0.072:
+            # Pull front-lower hair vertices backward behind the face/ears
+            pull = min(1.0, (0.072 - z) / 0.09)
+            if abs(x) < 0.092:
+                y = max(y, 0.025)
+                z = max(z, 0.068 - 0.02 * pull)
+            else:
+                # Sideburns / temple taper
+                x *= 0.96
+                y = max(y, -0.025)
+        v.co.x, v.co.y, v.co.z = x, y, z
+
+
 def _deform_torso_topology(bm: Any, radial_scale: float = 1.0, is_vest: bool = False) -> None:
     """Create an anatomical torso/garment mesh from subdivided rings with chest, waist, and hip taper."""
     import bmesh  # type: ignore
@@ -252,28 +276,28 @@ def build_anatomical_kip_lumen(
 
     parts: Dict[str, Any] = {"root": root_obj, "collection": collection, "deform_meshes": [], "head_attachments": []}
 
-    # 1. Head & Facial Shape Keys
+    # 1. Head & Facial Shape Keys (centered at z=1.58 so chin overlaps smoothly into neck)
     def build_head(bm: Any) -> None:
         _deform_head_topology(bm)
 
     head = _create_bmesh_object(bpy, "Kip_Head_Mesh", collection, mats["skin"], root_obj, build_head)
-    head.location = (0.0, 0.0, 1.59)
+    head.location = (0.0, 0.0, 1.58)
     _apply_smooth_and_subsurf(bpy, head, levels=2)
     _add_head_facial_shape_keys(head)
     parts["head"] = head
     parts["deform_meshes"].append(head)
 
-    # 2. Eyes (Sclera, Amber Iris, Pupil) + Eyelids with Blink shape keys
+    # 2. Eyes (Sclera, Amber Iris, Pupil) + Eyelids in root-aligned coordinates for clean ArmatureDeform
     for side_name, sx in (("L", -0.038), ("R", 0.038)):
         eye = _create_bmesh_object(
             bpy,
             f"Kip_Eyeball_{side_name}",
             collection,
             mats["sclera"],
-            head,
+            root_obj,
             lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=0.017),
         )
-        eye.location = (sx, -0.095, 0.025)
+        eye.location = (sx, -0.098, 1.605)
         _apply_smooth_and_subsurf(bpy, eye, levels=1)
         parts["head_attachments"].append(eye)
 
@@ -282,23 +306,25 @@ def build_anatomical_kip_lumen(
             f"Kip_Iris_{side_name}",
             collection,
             mats["iris"],
-            eye,
+            root_obj,
             lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=0.0095),
         )
-        iris.location = (0.0, -0.011, 0.0)
+        iris.location = (sx, -0.110, 1.605)
         iris.scale = (1.0, 0.45, 1.0)
         _apply_smooth_and_subsurf(bpy, iris, levels=1)
+        parts["head_attachments"].append(iris)
 
         pupil = _create_bmesh_object(
             bpy,
             f"Kip_Pupil_{side_name}",
             collection,
             mats["pupil"],
-            iris,
+            root_obj,
             lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=14, v_segments=10, radius=0.0048),
         )
-        pupil.location = (0.0, -0.007, 0.0)
+        pupil.location = (sx, -0.114, 1.605)
         pupil.scale = (1.0, 0.45, 1.0)
+        parts["head_attachments"].append(pupil)
 
         # Upper Eyelid cap for natural blinking
         eyelid = _create_bmesh_object(
@@ -306,11 +332,11 @@ def build_anatomical_kip_lumen(
             f"Kip_Eyelid_{side_name}",
             collection,
             mats["skin"],
-            head,
+            root_obj,
             lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=0.0195),
         )
-        eyelid.location = (sx, -0.094, 0.031)
-        eyelid.scale = (1.08, 0.95, 0.55)
+        eyelid.location = (sx, -0.097, 1.613)
+        eyelid.scale = (1.08, 0.95, 0.50)
         _apply_smooth_and_subsurf(bpy, eyelid, levels=1)
         parts[f"eyelid_{side_name.lower()}"] = eyelid
         parts["head_attachments"].append(eyelid)
@@ -321,39 +347,38 @@ def build_anatomical_kip_lumen(
         "Kip_Lips",
         collection,
         mats["lips"],
-        head,
+        root_obj,
         lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=18, v_segments=10, radius=0.024),
     )
-    lips.location = (0.0, -0.104, -0.044)
+    lips.location = (0.0, -0.105, 1.534)
     lips.scale = (1.25, 0.45, 0.35)
     _apply_smooth_and_subsurf(bpy, lips, levels=1)
     parts["head_attachments"].append(lips)
 
-    for side_name, sx in (("L", -0.118), ("R", 0.118)):
+    for side_name, sx in (("L", -0.116), ("R", 0.116)):
         ear = _create_bmesh_object(
             bpy,
             f"Kip_Ear_{side_name}",
             collection,
             mats["skin"],
-            head,
+            root_obj,
             lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=16, v_segments=12, radius=0.025),
         )
-        ear.location = (sx, 0.008, 0.010)
+        ear.location = (sx, 0.008, 1.590)
         ear.scale = (0.38, 0.72, 1.22)
         _apply_smooth_and_subsurf(bpy, ear, levels=1)
         parts["head_attachments"].append(ear)
 
-    # 4. Sculpted Hair Crown + Layered Hair Locks + Signature Front-Left Cowlick
+    # 4. Sculpted Hair Crown (open front face) + Signature Front-Left Cowlick
     hair_crown = _create_bmesh_object(
         bpy,
         "Kip_Hair_Crown",
         collection,
         mats["hair"],
-        head,
-        lambda bm: __import__("bmesh").ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=0.128),
+        root_obj,
+        _deform_hair_crown_topology,
     )
-    hair_crown.location = (0.0, 0.014, 0.046)
-    hair_crown.scale = (1.03, 1.08, 0.96)
+    hair_crown.location = (0.0, 0.012, 1.608)
     _apply_smooth_and_subsurf(bpy, hair_crown, levels=2)
     parts["head_attachments"].append(hair_crown)
 
@@ -362,11 +387,11 @@ def build_anatomical_kip_lumen(
         "Kip_Hair_Cowlick",
         collection,
         mats["hair"],
-        head,
-        lambda bm: _deform_limb_capsule(bm, 0.11, 0.008, 0.028),
+        root_obj,
+        lambda bm: _deform_limb_capsule(bm, 0.095, 0.007, 0.022),
     )
-    cowlick.location = (-0.042, -0.092, 0.148)
-    cowlick.rotation_euler = (0.95, 0.25, -0.35)
+    cowlick.location = (-0.038, -0.088, 1.718)
+    cowlick.rotation_euler = (1.05, 0.25, -0.35)
     _apply_smooth_and_subsurf(bpy, cowlick, levels=2)
     parts["head_attachments"].append(cowlick)
 
@@ -377,9 +402,9 @@ def build_anatomical_kip_lumen(
         collection,
         mats["skin"],
         root_obj,
-        lambda bm: _deform_limb_capsule(bm, 0.14, 0.056, 0.064),
+        lambda bm: _deform_limb_capsule(bm, 0.16, 0.056, 0.064),
     )
-    neck.location = (0.0, 0.0, 1.44)
+    neck.location = (0.0, 0.0, 1.43)
     _apply_smooth_and_subsurf(bpy, neck, levels=1)
     parts["deform_meshes"].append(neck)
 
@@ -391,7 +416,7 @@ def build_anatomical_kip_lumen(
         root_obj,
         lambda bm: _deform_limb_capsule(bm, 0.09, 0.068, 0.075),
     )
-    collar.location = (0.0, 0.0, 1.39)
+    collar.location = (0.0, 0.0, 1.38)
     _apply_smooth_and_subsurf(bpy, collar, levels=2)
     parts["deform_meshes"].append(collar)
 
@@ -426,14 +451,15 @@ def build_anatomical_kip_lumen(
         "Kip_Brass_Magnifier",
         collection,
         mats["brass"],
-        vest,
+        root_obj,
         lambda bm: __import__("bmesh").ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.032, radius2=0.032, depth=0.014),
     )
-    magnifier.location = (-0.095, -0.138, 0.12)
+    magnifier.location = (-0.095, -0.145, 1.24)
     magnifier.rotation_euler = (math.pi * 0.5, 0.0, 0.0)
     _apply_smooth_and_subsurf(bpy, magnifier, levels=1)
+    parts["deform_meshes"].append(magnifier)
 
-    # 6. Anatomical Arms & 5-Finger Hands
+    # 6. Anatomical Arms & 5-Finger Hands (tucked cleanly into vest shoulders)
     for side_name, sx in (("L", -1.0), ("R", 1.0)):
         uarm = _create_bmesh_object(
             bpy,
@@ -441,9 +467,9 @@ def build_anatomical_kip_lumen(
             collection,
             mats["shirt"],
             root_obj,
-            lambda bm: _deform_limb_capsule(bm, 0.30, 0.056, 0.048),
+            lambda bm: _deform_limb_capsule(bm, 0.31, 0.062, 0.048),
         )
-        uarm.location = (0.245 * sx, 0.0, 1.21)
+        uarm.location = (0.215 * sx, 0.0, 1.22)
         _apply_smooth_and_subsurf(bpy, uarm, levels=2)
         parts[f"arm_{side_name.lower()}"] = uarm
         parts["deform_meshes"].append(uarm)
@@ -456,7 +482,7 @@ def build_anatomical_kip_lumen(
             root_obj,
             lambda bm: _deform_limb_capsule(bm, 0.27, 0.046, 0.036),
         )
-        farm.location = (0.245 * sx, 0.0, 0.94)
+        farm.location = (0.215 * sx, 0.0, 0.95)
         _apply_smooth_and_subsurf(bpy, farm, levels=2)
         parts["deform_meshes"].append(farm)
 
@@ -468,7 +494,7 @@ def build_anatomical_kip_lumen(
             root_obj,
             lambda bm, s=sx: _create_hand_mesh(bm, s),
         )
-        hand.location = (0.245 * sx, 0.0, 0.78)
+        hand.location = (0.215 * sx, 0.0, 0.79)
         _apply_smooth_and_subsurf(bpy, hand, levels=1)
         parts["deform_meshes"].append(hand)
 

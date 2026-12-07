@@ -14,9 +14,12 @@ from typing import Any, Dict, List, Optional
 
 from blender_scene_builder import write_blender_runner_script
 from character_asset_manager import validate_character_assets
+from editing.audio_manager import build_project_audio
+from editing.subtitle_generator import generate_subtitles
 from editing.video_assembler import assemble_scene_videos
 from rendering.quality_checker import probe_media
 from scripts.scene_breakdown import build_scene_breakdown
+from scripts.script_writer import generate_script
 from studio_core.config_loader import get_studio_root, load_render_config
 
 
@@ -69,7 +72,7 @@ def run_blender_script(
     log_path: Path,
     cpu_threads: int = 4,
 ) -> Dict[str, Any]:
-    """Execute a Blender headless Python render script and capture logs."""
+    """Execute a Blender headless Python render script, streaming progress live while logging."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
         blender_bin,
@@ -80,18 +83,39 @@ def run_blender_script(
         "--python",
         str(py_script),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    combined_log = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    log_path.write_text(combined_log, encoding="utf-8")
+    lines: List[str] = []
+    proc = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    assert proc.stdout is not None
+    with log_path.open("w", encoding="utf-8") as lf:
+        for line in proc.stdout:
+            lf.write(line)
+            lines.append(line)
+            if "[BLENDER]" in line or "Error" in line or "Saved:" in line:
+                print(line.rstrip(), flush=True)
+        proc.stdout.close()
+    returncode = proc.wait()
+    combined_log = "".join(lines)
     return {
-        "returncode": proc.returncode,
+        "returncode": returncode,
         "log_path": str(log_path),
         "tail": combined_log[-800:],
     }
 
 
-def encode_frames_to_mp4(frames_dir: Path, output_mp4: Path, fps: int = 30) -> None:
-    """Encode rendered PNG frame sequence into H.264 MP4 using FFmpeg."""
+def encode_frames_to_mp4(
+    frames_dir: Path,
+    output_mp4: Path,
+    fps: int = 30,
+    audio_path: Optional[Path] = None,
+    ass_path: Optional[Path] = None,
+) -> None:
+    """Encode rendered PNG frame sequence into 1080x1920 H.264/AAC MP4 using FFmpeg."""
     if not frames_dir.exists() or not any(frames_dir.glob("frame_*.png")):
         raise FileNotFoundError(f"No rendered PNG frames found in {frames_dir}")
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -102,25 +126,102 @@ def encode_frames_to_mp4(frames_dir: Path, output_mp4: Path, fps: int = 30) -> N
         str(fps),
         "-i",
         str(frames_dir / "frame_%04d.png"),
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-crf",
-        "18",
-        "-movflags",
-        "+faststart",
-        str(output_mp4),
     ]
+    if audio_path is not None and audio_path.exists():
+        cmd.extend(["-i", str(audio_path)])
+
+    vf_parts = ["scale=1080:1920:flags=lanczos"]
+    if ass_path is not None and ass_path.exists():
+        ass_escaped = ass_path.resolve().as_posix().replace(":", r"\:")
+        vf_parts.append(f"ass='{ass_escaped}'")
+    cmd.extend(["-vf", ",".join(vf_parts)])
+
+    cmd.extend(
+        [
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-crf",
+            "18",
+            "-r",
+            str(fps),
+            "-movflags",
+            "+faststart",
+        ]
+    )
+    if audio_path is not None and audio_path.exists():
+        cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+
+    cmd.append(str(output_mp4))
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0 or not output_mp4.exists():
         raise RuntimeError(f"FFmpeg frame encoding failed: {proc.stderr[-400:]}")
+
+
+def build_acceptance_voiceover_and_subtitles(
+    output_dir: Path,
+    tts_provider: str = "edge_tts",
+    root: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Generate research-grounded script metadata + Python TTS voiceover + synced subtitles for the 10s test."""
+    studio_root = root or get_studio_root()
+    script_obj = generate_script(
+        "Why Does Your Brain Erase What Happened Right Before Sleep?",
+        target_duration_sec=35,
+        root=studio_root,
+    )
+    (output_dir / "generated_script.json").write_text(
+        json.dumps(script_obj.to_dict(), indent=2), encoding="utf-8"
+    )
+
+    acceptance_storyboard = {
+        "idea_id": script_obj.idea_id,
+        "title": script_obj.title,
+        "total_duration_sec": 10.0,
+        "scenes": [
+            {
+                "scene_number": 1,
+                "duration": 4.0,
+                "narration": "Right before you fall asleep, your brain shuts a sensory gate.",
+                "sound_effects": ["whoosh_in", "attention_chime"],
+            },
+            {
+                "scene_number": 2,
+                "duration": 3.3,
+                "narration": "Look closely at how this glowing neural core fades memories out.",
+                "sound_effects": ["soft_pop", "tick_pulse"],
+            },
+            {
+                "scene_number": 3,
+                "duration": 2.7,
+                "narration": "That is why those last three minutes disappear.",
+                "sound_effects": ["reveal_chime"],
+            },
+        ],
+    }
+    audio_meta = build_project_audio(
+        project_dir=output_dir,
+        storyboard=acceptance_storyboard,
+        tts_provider=tts_provider,
+        approved=True,
+        root=studio_root,
+    )
+    subs = generate_subtitles(acceptance_storyboard["scenes"], output_dir / "audio")
+    return {
+        "script_title": script_obj.title,
+        "research_sources": script_obj.research_sources,
+        "audio": audio_meta,
+        "subtitles_ass": str(subs["ass"]),
+        "subtitles_srt": str(subs["srt"]),
+    }
 
 
 def run_acceptance_test(
     output_dir: Path,
     quality: str = "preview",
     external_character: Optional[Path] = None,
+    tts_provider: str = "edge_tts",
     root: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Execute the 10-second First Acceptance Test in Blender and generate technical report."""
@@ -174,6 +275,13 @@ def run_acceptance_test(
         return report
 
     threads = int(render_cfg.get("render_device", {}).get("cpu_threads", 4))
+    voiceover_info = build_acceptance_voiceover_and_subtitles(
+        output_dir=output_dir,
+        tts_provider=tts_provider,
+        root=studio_root,
+    )
+    report["voiceover"] = voiceover_info
+
     exec_res = run_blender_script(blender_bin, script_path, log_path, cpu_threads=threads)
     report["render_executed"] = True
     report["blender_returncode"] = exec_res["returncode"]
@@ -181,7 +289,13 @@ def run_acceptance_test(
 
     frames_dir = raw_mp4.parent / f"frames_{raw_mp4.stem}"
     if exec_res["returncode"] == 0 and frames_dir.exists() and any(frames_dir.glob("frame_*.png")):
-        encode_frames_to_mp4(frames_dir, raw_mp4, fps=30)
+        encode_frames_to_mp4(
+            frames_dir,
+            raw_mp4,
+            fps=30,
+            audio_path=Path(voiceover_info["audio"]["master_audio_path"]),
+            ass_path=Path(voiceover_info["subtitles_ass"]),
+        )
 
     probe = probe_media(raw_mp4)
     report["ffprobe"] = probe
@@ -302,6 +416,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--output-dir", type=str, default=None, help="Output directory (defaults to /kaggle/working/... on Kaggle).")
     parser.add_argument("--quality", type=str, default="preview", choices=["draft", "preview", "production"])
     parser.add_argument("--external-character", type=str, default=None, help="Optional GLB/FBX/OBJ/BLEND character asset.")
+    parser.add_argument("--tts", type=str, default="edge_tts", help="Python TTS provider (edge_tts or local_synth).")
     parser.add_argument("--no-resume", action="store_true", help="Disable scene checkpoint resume.")
     args = parser.parse_args(argv)
 
@@ -310,7 +425,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ext_char = Path(args.external_character) if args.external_character else None
 
     if args.acceptance_test:
-        res = run_acceptance_test(out_dir, quality=args.quality, external_character=ext_char, root=root)
+        res = run_acceptance_test(
+            out_dir,
+            quality=args.quality,
+            external_character=ext_char,
+            tts_provider=args.tts,
+            root=root,
+        )
         print(json.dumps(res, indent=2))
         return 0 if res.get("success") else 1
 

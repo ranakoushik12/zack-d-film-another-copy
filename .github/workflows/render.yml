@@ -58,7 +58,7 @@ jobs:
       - name: Install FFmpeg and Blender 4.2.8 LTS
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg xz-utils libxrender1 libxi6 libxkbcommon0 libgl1 libxxf86vm1 libxfixes3 libsm6 curl
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core xz-utils libxrender1 libxi6 libxkbcommon0 libgl1 libxxf86vm1 libxfixes3 libsm6 curl
           BLENDER_VER="4.2.8"
           BLENDER_TAR="blender-${BLENDER_VER}-linux-x64.tar.xz"
           curl -fsSL "https://download.blender.org/release/Blender4.2/${BLENDER_TAR}" -o "/tmp/${BLENDER_TAR}"
@@ -75,7 +75,7 @@ jobs:
         run: |
           cd 3D_STORY_STUDIO
           QUALITY="${{ github.event.inputs.quality || 'draft' }}"
-          python render_blender.py --acceptance-test --quality "$QUALITY" --output-dir output/acceptance_test
+          python render_blender.py --acceptance-test --quality "$QUALITY" --tts edge_tts --output-dir output/acceptance_test
 
       - name: Upload rendered acceptance video and report
         if: always()

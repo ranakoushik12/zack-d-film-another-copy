@@ -114,16 +114,20 @@ def build_environment(
     for j_idx, jx in enumerate((0.80, 1.25, 1.70)):
         created_objs.append(_add_mesh(bpy, "cylinder", f"Env_Jar_{j_idx}", (jx, 2.85, 2.02), (0.06, 0.06, 0.14), mats["glass"], collection))
 
-    # 3. Foreground Demonstration Pedestal & Animated Hero Prop next to Kip Lumen
+    # 3. Foreground Demonstration Pedestal & Open-Frame Exhibit Showcase next to Kip Lumen
     pedestal_x, pedestal_y = 0.58, 0.18
     created_objs.append(_add_mesh(bpy, "cylinder", "Env_HeroPedestalBase", (pedestal_x, pedestal_y, 0.46), (0.23, 0.23, 0.46), mats["bench_dark"], collection))
     created_objs.append(_add_mesh(bpy, "cylinder", "Env_HeroPedestalTrim", (pedestal_x, pedestal_y, 0.93), (0.24, 0.24, 0.02), accent_mat, collection))
-    created_objs.append(_add_mesh(bpy, "cylinder", "Env_HeroGlassDome", (pedestal_x, pedestal_y, 1.24), (0.21, 0.21, 0.29), mats["glass"], collection))
+    created_objs.append(_add_mesh(bpy, "torus", "Env_HeroShowcaseTopRing", (pedestal_x, pedestal_y, 1.50), (0.22, 0.22, 0.06), mats["steel"], collection))
+    for s_idx, ang in enumerate((0.0, 2.094, 4.188)):
+        sx = pedestal_x + 0.21 * math.cos(ang)
+        sy = pedestal_y + 0.21 * math.sin(ang)
+        created_objs.append(_add_mesh(bpy, "cylinder", f"Env_HeroStrut_{s_idx}", (sx, sy, 1.22), (0.010, 0.010, 0.29), mats["steel"], collection))
 
-    # Multi-part hero exhibit (e.g. glowing brain hemispheres + orbital energy ring)
+    # Multi-part hero exhibit (glowing brain hemispheres + crisp thin orbital energy ring)
     hero_core = _add_mesh(bpy, "sphere", f"HeroProp_{hero_prop_name}_L", (pedestal_x - 0.045, pedestal_y, 1.24), (0.095, 0.135, 0.11), mats["glow_neural"], collection)
     hero_core_r = _add_mesh(bpy, "sphere", f"HeroProp_{hero_prop_name}_R", (pedestal_x + 0.045, pedestal_y, 1.24), (0.095, 0.135, 0.11), mats["glow_neural"], collection)
-    hero_ring = _add_mesh(bpy, "torus", f"HeroProp_{hero_prop_name}_Ring", (pedestal_x, pedestal_y, 1.24), (0.16, 0.16, 0.16), accent_mat, collection, rot=(0.45, 0.25, 0.0))
+    hero_ring = _add_mesh(bpy, "torus", f"HeroProp_{hero_prop_name}_Ring", (pedestal_x, pedestal_y, 1.24), (0.18, 0.18, 0.045), accent_mat, collection, rot=(0.45, 0.25, 0.0))
 
     # Animate hero exhibit gentle hover & rotation across timeline
     for obj_item, spin_mult in ((hero_core, 1.0), (hero_core_r, 1.0), (hero_ring, -2.0)):

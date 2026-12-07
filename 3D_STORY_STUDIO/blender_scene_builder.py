@@ -215,6 +215,7 @@ def build_production_scene(
     cam_info = setup_camera_director(
         bpy,
         shots=shots,
+        focus_target_loc=(char_loc[0] + 0.02, char_loc[1], 1.56),
         use_dof=bool(render_cfg.get("scene_settings", {}).get("use_depth_of_field", True)),
     )
 
@@ -263,7 +264,7 @@ def build_acceptance_test_scene(
                 "expression": "curious",
                 "frame_start": 1,
                 "frame_end": 120,
-                "narration": "Right before you fall asleep your brain shuts a sensory gate.",
+                "narration": "Right before you fall asleep, your brain shuts a sensory gate.",
             },
             {
                 "animation": "pointing",
@@ -277,7 +278,7 @@ def build_acceptance_test_scene(
                 "expression": "surprised",
                 "frame_start": 221,
                 "frame_end": 300,
-                "narration": "That is why those last three minutes completely disappear.",
+                "narration": "That is why those last three minutes disappear.",
             },
         ],
         "camera_shots": [

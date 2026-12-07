@@ -33,6 +33,7 @@ PART_BONE_MAP: Dict[str, str] = {
     "Kip_Turtleneck_Collar": "Neck",
     "Kip_Shirt_Torso": "Chest",
     "Kip_Terracotta_Vest": "Chest",
+    "Kip_Brass_Magnifier": "Chest",
     "Kip_UpperArm_L": "UpperArm_L",
     "Kip_Forearm_L": "Forearm_L",
     "Kip_Hand_L": "Hand_L",
@@ -85,19 +86,13 @@ def build_humanoid_armature(
         for pb in arm_obj.pose.bones:
             pb.rotation_mode = "XYZ"
 
-    # Bind meshes deterministically:
-    # - Head mesh (and all its child eyes/eyelids/lips/ears/hair) bone-parented to 'Head'
-    # - Magnifier / chest attachments bone-parented to 'Chest'
-    # - Body & limb meshes bound via vertex groups + ARMATURE modifier
-    for mesh_obj in character_parts.get("deform_meshes", []):
-        bone_name = PART_BONE_MAP.get(mesh_obj.name, "Chest")
-        if mesh_obj.name == "Kip_Head_Mesh":
-            mesh_obj.parent = arm_obj
-            mesh_obj.parent_type = "BONE"
-            mesh_obj.parent_bone = "Head"
-            # Head bone tail is at (0, 0, 1.72); head center is at (0, 0, 1.59)
-            mesh_obj.location = (0.0, 0.0, -0.13)
-            continue
+    # Bind all character meshes & facial attachments cleanly in armature space using ArmatureDeform
+    all_bound = list(character_parts.get("deform_meshes", [])) + list(character_parts.get("head_attachments", []))
+    for mesh_obj in all_bound:
+        if mesh_obj in character_parts.get("head_attachments", []):
+            bone_name = "Head"
+        else:
+            bone_name = PART_BONE_MAP.get(mesh_obj.name, "Chest")
 
         if hasattr(mesh_obj, "vertex_groups") and hasattr(mesh_obj.data, "vertices"):
             vg = mesh_obj.vertex_groups.new(name=bone_name)
@@ -107,18 +102,6 @@ def build_humanoid_armature(
             mod = mesh_obj.modifiers.new(name="ArmatureDeform", type="ARMATURE")
             mod.object = arm_obj
         mesh_obj.parent = arm_obj
-
-    # Keep brass magnifier attached rigidly to Chest bone if present
-    magnifier = next(
-        (obj for obj in bpy.context.scene.objects if getattr(obj, "name", "") == "Kip_Brass_Magnifier"),
-        None,
-    )
-    if magnifier is not None:
-        magnifier.parent = arm_obj
-        magnifier.parent_type = "BONE"
-        magnifier.parent_bone = "Chest"
-        # Chest bone tail is at (0, 0, 1.38); vest center (1.12) + local (0.12) = 1.24 -> -0.14
-        magnifier.location = (-0.095, -0.138, -0.14)
 
     character_parts["armature"] = arm_obj
     return arm_obj
@@ -146,12 +129,12 @@ def set_facial_expression(
                 kb[key_name].value = val
                 kb[key_name].keyframe_insert(data_path="value", frame=frame)
 
-    # Eyelid blink animation via eyelid vertical scale/location
+    # Eyelid blink animation via eyelid vertical scale/location (root-aligned z=1.613)
     for side in ("l", "r"):
         lid = character_parts.get(f"eyelid_{side}")
         if lid:
-            z_closed = 0.031 - 0.011 * blink_amount
+            z_closed = 1.613 - 0.011 * blink_amount
             lid.location = (lid.location[0], lid.location[1], z_closed)
-            lid.scale = (lid.scale[0], lid.scale[1], 0.55 + 0.55 * blink_amount)
+            lid.scale = (lid.scale[0], lid.scale[1], 0.50 + 0.55 * blink_amount)
             lid.keyframe_insert(data_path="location", frame=frame)
             lid.keyframe_insert(data_path="scale", frame=frame)
